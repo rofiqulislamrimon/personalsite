@@ -8,5 +8,5 @@ export const metadata = {
 };
 
 export default function ContactPage() {
-  return <Contact />;
+  return <Contact isPage />;
 }

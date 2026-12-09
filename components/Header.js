@@ -3,11 +3,9 @@
 import { useEffect, useState } from 'react';
 import ThemeToggle from './ThemeToggle';
 
-// href points at the home page explicitly ("/#about") so the links still
-// work when you are on /about/, /skills/, etc. `id` is the section id used
-// for the scroll-spy highlight on the home page.
 const links = [
   { href: '/#about', id: 'about', label: 'About' },
+  { href: '/#education', id: 'education', label: 'Education' },
   { href: '/#services', id: 'services', label: 'Services' },
   { href: '/#engine', id: 'engine', label: 'Architecture' },
   { href: '/#projects', id: 'projects', label: 'Projects' },
@@ -20,7 +18,6 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    // Scroll-spy only matters on the home page, where all sections exist.
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -31,15 +28,14 @@ export default function Header() {
     );
 
     let observed = 0;
-    links.forEach((l) => {
-      const el = document.getElementById(l.id);
-      if (el) {
-        observer.observe(el);
+    links.forEach((link) => {
+      const element = document.getElementById(link.id);
+      if (element) {
+        observer.observe(element);
         observed += 1;
       }
     });
 
-    // On subpages there is (at most) a single section — don't highlight it.
     if (!observed) setActive('');
 
     return () => observer.disconnect();
@@ -57,14 +53,14 @@ export default function Header() {
         </a>
 
         <nav id="site-nav" className={`nav${menuOpen ? ' nav-open' : ''}`}>
-          {links.map((l) => (
+          {links.map((link) => (
             <a
-              key={l.href}
-              href={l.href}
-              className={active === l.id ? 'nav-active' : ''}
+              key={link.href}
+              href={link.href}
+              className={active === link.id ? 'nav-active' : ''}
               onClick={handleNavClick}
             >
-              {l.label}
+              {link.label}
             </a>
           ))}
           <ThemeToggle />
@@ -78,7 +74,7 @@ export default function Header() {
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="site-nav"
-          onClick={() => setMenuOpen((v) => !v)}
+          onClick={() => setMenuOpen((value) => !value)}
         >
           <span />
           <span />

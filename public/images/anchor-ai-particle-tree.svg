@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" fill="none">
+<defs>
+ <radialGradient id="halo"><stop stop-color="#1599ff" stop-opacity=".38"/><stop offset=".55" stop-color="#0756a5" stop-opacity=".13"/><stop offset="1" stop-color="#020713" stop-opacity="0"/></radialGradient>
+ <linearGradient id="trunk" x1="800" y1="320" x2="800" y2="850" gradientUnits="userSpaceOnUse"><stop stop-color="#9cecff"/><stop offset=".48" stop-color="#238dff"/><stop offset="1" stop-color="#0754b8" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="850" x2="0" y2="1200" gradientUnits="userSpaceOnUse"><stop stop-color="#0b6bb2" stop-opacity=".2"/><stop offset="1" stop-color="#020713" stop-opacity="0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="800" cy="560" rx="570" ry="500" fill="url(#halo)"/>
+<g stroke="url(#trunk)" stroke-width="3" stroke-linecap="round" opacity=".82" filter="url(#glow)">
+ <path d="M800 870 C790 740 818 650 800 520 C786 410 800 340 800 260"/>
+ <path d="M800 600 C730 520 650 450 540 390 M800 570 C870 480 970 420 1080 350"/>
+ <path d="M790 700 C690 660 580 600 470 510 M810 700 C920 650 1030 570 1150 470"/>
+ <path d="M800 490 C730 420 690 350 660 270 M800 450 C880 370 920 300 940 230"/>
+ <path d="M720 520 C680 470 620 450 570 430 M680 480 C650 420 630 370 620 320"/>
+ <path d="M880 490 C930 440 990 420 1040 400 M920 440 C950 380 980 330 1010 290"/>
+ <path d="M650 600 C600 560 540 550 490 550 M950 620 C1010 570 1080 550 1130 530"/>
+ <path d="M800 780 C740 730 690 700 630 680 M800 780 C870 720 930 690 990 660"/>
+</g>
+<g fill="#8be7ff" filter="url(#glow)">
+ <circle cx="800" cy="260" r="5"/><circle cx="660" cy="270" r="4"/><circle cx="940" cy="230" r="5"/>
+ <circle cx="540" cy="390" r="4"/><circle cx="1080" cy="350" r="5"/><circle cx="470" cy="510" r="4"/>
+ <circle cx="1150" cy="470" r="4"/><circle cx="570" cy="430" r="3"/><circle cx="620" cy="320" r="4"/>
+ <circle cx="1040" cy="400" r="4"/><circle cx="1010" cy="290" r="4"/><circle cx="490" cy="550" r="3"/>
+ <circle cx="1130" cy="530" r="4"/><circle cx="630" cy="680" r="4"/><circle cx="990" cy="660" r="4"/>
+ <circle cx="730" cy="520" r="3"/><circle cx="870" cy="480" r="3"/><circle cx="690" cy="350" r="3"/>
+ <circle cx="920" cy="300" r="3"/><circle cx="580" cy="600" r="3"/><circle cx="1030" cy="570" r="3"/>
+</g>
+<g fill="#4cbfff" opacity=".55">
+ <circle cx="760" cy="380" r="2"/><circle cx="840" cy="340" r="2"/><circle cx="710" cy="440" r="2"/><circle cx="900" cy="410" r="2"/>
+ <circle cx="600" cy="490" r="2"/><circle cx="1000" cy="490" r="2"/><circle cx="740" cy="620" r="2"/><circle cx="870" cy="590" r="2"/>
+ <circle cx="530" cy="570" r="2"/><circle cx="1070" cy="610" r="2"/><circle cx="780" cy="720" r="2"/><circle cx="830" cy="760" r="2"/>
+</g>
+<rect y="820" width="1600" height="380" fill="url(#water)"/>
+<g stroke="#36aaff" stroke-width="1.4" opacity=".22">
+ <path d="M220 900 Q800 875 1380 900"/><path d="M300 940 Q800 920 1300 940"/><path d="M120 985 Q800 955 1480 985"/>
+ <path d="M380 1030 Q800 1010 1220 1030"/><path d="M220 1080 Q800 1055 1380 1080"/><path d="M480 1130 Q800 1115 1120 1130"/>
+</g>
+</svg>

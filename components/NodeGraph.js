@@ -2,7 +2,7 @@ const nodes = [
   { id: 'wp', label: 'WordPress', x: 90, y: 70 },
   { id: 'wa', label: 'WhatsApp', x: 430, y: 60 },
   { id: 'slack', label: 'Slack', x: 460, y: 220 },
-  { id: 'woo', label: 'WooCommerce', x: 40, y: 260 },
+  { id: 'woo', label: 'WooCommerce', x: 112, y: 260 },
   { id: 'tg', label: 'Telegram', x: 420, y: 400 },
   { id: 'zoom', label: 'Zoom', x: 70, y: 420 },
 ];

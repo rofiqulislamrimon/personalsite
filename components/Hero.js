@@ -5,43 +5,38 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="container hero-inner">
         <div className="hero-copy">
-          <p className="eyebrow" style={{ marginBottom: '16px' }}>Available for freelance & full-time work</p>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', lineHeight: 1.1, marginBottom: '24px' }}>
-            Building smart integrations <br />
-            & powerful WordPress solutions.
+          <p className="eyebrow hero-eyebrow" data-reveal>Available for freelance & full-time work</p>
+          <h1 className="hero-title" data-reveal>
+            Building WordPress products <span>& connected automation systems.</span>
           </h1>
-          <p className="hero-sub" style={{ fontSize: '1.15rem', maxWidth: '52ch', marginBottom: '40px' }}>
-            I'm Rofiqul Islam Rimon — a backend-first developer based in Bangladesh.
-            I design scalable WordPress plugins, Zaplane integrations, workflow automation, and clean PHP backend architectures end-to-end.
+          <p className="hero-sub" data-reveal>
+            I'm Rofiqul Islam Rimon — a WordPress and PHP developer based in Bangladesh.
+            I build custom plugins, API integrations, workflow automation tools, and modern web interfaces with React.
           </p>
-          <div className="hero-actions">
-            <a href="/#projects" className="btn btn-solid">
-              View Projects ↗
+          <div className="hero-actions" data-reveal>
+            <a href="/#projects" className="btn btn-solid magnetic-link">
+              View Projects <span aria-hidden="true">↗</span>
             </a>
-            <a href="/#contact" className="btn">
+            <a href="/#contact" className="btn magnetic-link">
               Get In Touch
             </a>
           </div>
+          <div className="hero-meta" data-reveal>
+            <span className="availability-dot" />
+            <span>WordPress · PHP · React · API Engineering</span>
+          </div>
         </div>
-        <div className="hero-visual">
+        <div className="hero-visual" data-reveal>
           <NodeGraph />
         </div>
       </div>
 
-      <div className="container hero-stats">
-        <div>
-          <h4 style={{ fontSize: '1.5rem', color: 'var(--accent)' }}>15+</h4>
-          <p style={{ color: 'var(--text-faint)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Integrations Built</p>
-        </div>
-        <div>
-          <h4 style={{ fontSize: '1.5rem', color: 'var(--accent)' }}>4</h4>
-          <p style={{ color: 'var(--text-faint)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Core Disciplines</p>
-        </div>
-        <div>
-          <h4 style={{ fontSize: '1.5rem', color: 'var(--accent)' }}>Zaplane</h4>
-          <p style={{ color: 'var(--text-faint)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Flagship Project</p>
-        </div>
+      <div className="container hero-stats" data-reveal>
+        <div><h4>WordPress</h4><p>Plugin Development</p></div>
+        <div><h4>PHP + React</h4><p>Full-stack Delivery</p></div>
+        <div><h4>Zaplane</h4><p>Flagship Project</p></div>
       </div>
+      <div className="hero-scroll-cue" aria-hidden="true"><span /> Scroll to explore</div>
     </section>
   );
 }

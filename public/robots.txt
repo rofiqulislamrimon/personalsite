@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rofiqul.dev/sitemap.xml
+Sitemap: https://rofiqulislamrimon.com/sitemap.xml
