@@ -1,12 +1,12 @@
 import Projects from '../../components/Projects';
 
 export const metadata = {
-  title: 'Projects',
+  title: 'Projects & Contributions',
   description:
-    'Selected work: Zaplane workflow automation, the shared integration engine core, and 15+ production API integrations.',
+    'Explore my work across Kodezen products, independent WordPress and Android projects, collaborative development, and open-source software.',
   alternates: { canonical: '/projects/' },
 };
 
 export default function ProjectsPage() {
-  return <Projects />;
+  return <Projects isPage />;
 }

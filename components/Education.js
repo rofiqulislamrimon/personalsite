@@ -1,11 +1,24 @@
 const education = [
   {
+    year: 'Present',
+    level: 'Fazil',
+    qualification: 'Currently studying',
+    institution: '',
+    location: 'Bangladesh',
+  },
+  {
+    year: 'Present',
+    level: 'Honours',
+    qualification: 'Currently studying',
+    institution: '',
+    location: 'Bangladesh',
+  },
+  {
     year: '2025',
     level: 'Alim',
     qualification: 'Higher Secondary level',
     institution: 'Ashan Nagar (A,B,C,D) Alim Madrasah',
     location: 'Jhenaidah, Bangladesh',
-    current: true,
   },
   {
     year: '2023',
@@ -27,12 +40,12 @@ export default function Education() {
   return (
     <section id="education">
       <div className="container">
-        <div className="section-number">02 / Education</div>
+
         <div className="section-head" data-reveal>
           <h2>My academic journey.</h2>
           <p>
-            A timeline of my formal education, from junior-level studies through
-            the Alim qualification.
+            My current studies in Fazil and Honours, alongside my completed
+            Alim, Dakhil, and JDC qualifications.
           </p>
         </div>
 
@@ -45,7 +58,7 @@ export default function Education() {
             >
               <div className="education-year">
                 <span>{item.year}</span>
-                <span className="education-index">0{index + 1}</span>
+
               </div>
               <div className="education-content">
                 <div className="education-heading">

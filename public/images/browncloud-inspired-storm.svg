@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" fill="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#030711"/><stop offset=".52" stop-color="#07172a"/><stop offset="1" stop-color="#020812"/></linearGradient>
+ <radialGradient id="storm"><stop stop-color="#4b91c8" stop-opacity=".5"/><stop offset=".55" stop-color="#173d62" stop-opacity=".2"/><stop offset="1" stop-color="#07101d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="cloud" x2=".15" y2="1"><stop stop-color="#263b52" stop-opacity=".88"/><stop offset=".45" stop-color="#101f31" stop-opacity=".96"/><stop offset="1" stop-color="#050d19"/></linearGradient>
+ <linearGradient id="bolt" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#a9e7ff"/><stop offset="1" stop-color="#3b9cff"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="34"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1920v1200H0z"/>
+<ellipse cx="1160" cy="500" rx="790" ry="460" fill="url(#storm)"/>
+<g opacity=".75" filter="url(#blur)" fill="#253b52">
+ <ellipse cx="240" cy="300" rx="430" ry="170"/><ellipse cx="670" cy="245" rx="520" ry="190"/>
+ <ellipse cx="1220" cy="300" rx="520" ry="200"/><ellipse cx="1730" cy="360" rx="420" ry="190"/>
+ <ellipse cx="930" cy="540" rx="720" ry="160"/>
+</g>
+<g fill="url(#cloud)" opacity=".92">
+ <path d="M0 380c120-110 220-80 300-170 100-110 240-70 300 10 110-90 260-90 340 20 130-100 300-60 350 40 150-70 270-20 330 90 120-70 240-20 300 90v360H0z"/>
+ <path d="M0 530c160-130 290-80 390-20 100-140 260-150 390-35 130-110 300-100 410 10 140-110 310-65 390 40 130-70 260-10 340 90v300H0z" opacity=".78"/>
+</g>
+<path d="M1090 120 930 470h130l-155 340 360-455h-150l145-235-170 0Z" fill="#4caeff" opacity=".35" filter="url(#glow)"/>
+<path d="m1092 135-133 325h112l-121 282 286-371h-139l117-236-122 0Z" fill="url(#bolt)" filter="url(#glow)"/>
+<path d="m959 460-230 180 174-34-96 175" stroke="#8ddaff" stroke-width="5" opacity=".6" filter="url(#glow)"/>
+<path d="m1236 372 195 118-158-30 92 148" stroke="#73caff" stroke-width="4" opacity=".35" filter="url(#glow)"/>
+<ellipse cx="1080" cy="810" rx="720" ry="110" fill="#1a75b6" opacity=".13" filter="url(#blur)"/>
+<path d="M0 890c260-60 440 45 690 0s440-40 650 0 390 40 580-5v315H0Z" fill="#030b16" opacity=".86"/>
+<path d="M0 950c260-22 410 30 640 0s460-30 700 0 400 20 580-10" stroke="#58aee7" stroke-opacity=".16" stroke-width="2"/>
+</svg>

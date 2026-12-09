@@ -2,7 +2,7 @@ export default function Engine() {
   return (
     <section id="engine">
       <div className="container">
-        <div className="section-number">04 / The Engine</div>
+
         <div className="section-head" data-reveal>
           <h2>Backend architecture I built myself.</h2>
           <p>
@@ -29,7 +29,7 @@ export default function Engine() {
             <div style={{ color: 'var(--text-muted)' }}>Listening for incoming webhook payloads...</div>
             <div style={{ color: 'var(--accent)' }}>[EVENT] WooCommerce order.created received.</div>
             <div style={{ color: 'var(--text-muted)' }}>Verifying HMAC-SHA256 signature... <span className="terminal-success">[PASS]</span></div>
-            <div style={{ color: 'var(--accent)' }}>[EXEC] Triggering Workflow #1402...</div>
+            <div style={{ color: 'var(--accent)' }}>[EXEC] Triggering workflow...</div>
             <div className="terminal-success">[OK] Action slack.send_message completed in 124ms.</div>
           </div>
         </div>
