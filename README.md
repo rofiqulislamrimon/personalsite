@@ -1,108 +1,64 @@
-# rofiqul.dev — Personal Portfolio
+# Rofiqul Islam Rimon — Personal Portfolio
 
 Next.js (React) frontend + PHP contact-form backend, built for static export
-so it runs on plain Hostinger shared hosting (no Node server needed there).
+so it runs on Hostinger shared hosting (no Node server required in production).
+
+## Motion and interactions
+
+- Scroll progress indicator at the top of the viewport.
+- Scroll-triggered section and card reveals using IntersectionObserver.
+- Subtle pointer-based 3D tilt and hover lighting on cards.
+- Animated workflow node graph, availability indicator and hero entrance.
+- Project detail modal with keyboard-friendly native controls.
+- Reduced-motion preferences are respected.
+- Motion is progressive enhancement; the page remains visible without JavaScript.
 
 ## Structure
 
 ```
 app/
-  layout.js          Root layout: SEO metadata, Google Fonts, theme init, Header/Footer
+  layout.js          Root layout, SEO metadata, fonts, theme init and shared UI
   page.js            Home — Hero, About, Services, Engine, Projects, Skills, Contact
-  not-found.js       Custom 404
-  about|projects|skills|contact/page.js   Standalone pages (reuse the same components)
-  globals.css        Design tokens (CSS variables), layout, responsive breakpoints
-components/          Header, Hero, NodeGraph, About, Services, Engine,
-                     Projects, Skills, Contact, Footer, ThemeToggle, socials
-public/              icon.svg, robots.txt, sitemap.xml (copied into out/ on build)
+  globals.css        Design tokens, responsive styles and motion layer
+components/
+  MotionEffects.js   Scroll reveal, progress bar and pointer interactions
+  Header.js          Responsive navigation and scroll-spy
+  Hero.js            Animated introduction and workflow graph
+  Projects.js        Project cards and detail modal
+  Contact.js         PHP-backed contact form
+  ...                About, Services, Engine, Skills, Footer and theme components
 php/
-  contact.php        Entry point — deployed at the site root, next to index.html
-  autoload.php       Maps the Portfolio\* namespace to php/src/*.php (no Composer)
-  schema.sql         Run once in phpMyAdmin to create the contact_messages table
-  src/
-    Config.php            DB credentials + site settings — edit before deploying
-    Database.php          Single shared PDO (MySQL) connection
-    Validator.php         Input validation rules
-    ContactMessage.php    Model — one submission, saves itself to MySQL
-    Mailer.php            Sends the notification email
-    ContactController.php Orchestrates: validate -> save -> email -> JSON response
+  contact.php        Contact endpoint for static hosting
+  src/               Validation, database and mailer classes
+public/
+  icon.svg, robots.txt, sitemap.xml
 ```
 
 ## Local development
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
-```
+npm ci
+npm run dev
+``
 
-Notes:
-
-- The contact form posts to `/contact.php`, which only exists once deployed
-  alongside PHP. Locally it shows the network error state — that's expected.
-- Fonts (Inter, Space Grotesk, JetBrains Mono) load from Google Fonts at
-  runtime, so no font files are fetched during `npm run build`.
-
-## Responsive / theming
-
-- Breakpoints live at the bottom of `app/globals.css`:
-  `1024px` (grid reflow), `900px` (single-column hero/contact),
-  `860px` (hamburger + dropdown nav), `720px` (compact spacing).
-- Dark ("System Green") and light ("Forest") themes are driven by CSS
-  variables on `:root` / `[data-theme='light']`, toggled by `ThemeToggle`
-  and persisted in `localStorage.theme` (applied before first paint by the
-  inline script in `layout.js`).
-
-## Build for deployment
+## Production build
 
 ```bash
 npm run build
 ```
 
-Because `next.config.js` sets `output: 'export'`, this produces a fully
-static site in `out/` (HTML/CSS/JS only, no Node required to serve it).
+The Next.js config uses `output: 'export'`, producing a static `out/` directory.
 
-> If the build dies with `JavaScript heap out of memory` during
-> "Collecting page data", your machine is low on RAM — close apps and retry.
-
-## Deploying to Hostinger
+## Hostinger deployment
 
 1. Run `npm run build`.
-2. Copy **everything inside `out/`** to your `public_html/` folder via
-   Hostinger's File Manager or FTP.
-3. Copy the contents of `php/` into that same `public_html/` folder, so you
-   end up with:
-   ```
-   public_html/
-     index.html          (from out/)
-     _next/               (from out/)
-     icon.svg, robots.txt, sitemap.xml  (from out/)
-     contact.php          (from php/)
-     autoload.php         (from php/)
-     src/                  (from php/)
-   ```
-4. In hPanel → **Databases → MySQL Databases**, create a database and user,
-   and note the database name, username, password, and host (usually
-   `localhost`).
-5. Open **phpMyAdmin**, select that database, and run `php/schema.sql`
-   (SQL tab → paste → Go) to create the `contact_messages` table.
-6. Copy `php/config.local.php.example` to `php/config.local.php` and fill in
-   the real `db_name`, `db_user`, and `db_pass` from step 4. This file is
-   gitignored, so your real password never ends up in the repo.
-7. Visit your domain — submissions now get saved to MySQL **and** emailed
-   to you.
+2. Upload the contents of `out/` to `public_html/`.
+3. Upload the PHP backend files beside the generated `index.html`.
+4. Configure the database credentials in the server-side PHP config file.
+5. Import `php/schema.sql` using phpMyAdmin.
 
-The endpoint returns `200` when the message was saved to the database **or**
-delivered by mail — losing one of the two never fails the whole request.
+## Site identity
 
-If `mail()` doesn't deliver reliably from Hostinger's shared IP, swap
-`Mailer::send()` for PHPMailer + your domain's SMTP credentials (Hostinger
-gives you an SMTP account under Emails → your address).
+Canonical domain: https://rofiqulislamrimon.com
 
-## Customizing
-
-- Copy, name, and links: `components/*.js`
-- Colors, spacing, fonts: CSS variables at the top of `app/globals.css`
-- Integrations list on the Projects card: `integrations` array in
-  `components/Projects.js`
-- Site URL / social handles: `SITE_URL` in `app/layout.js`,
-  `components/socials.js`, `public/sitemap.xml`, `public/robots.txt`
+Update copy and verified project details in `components/`. Do not publish placeholder email addresses, fake project metrics or credentials.

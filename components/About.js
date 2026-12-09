@@ -4,7 +4,7 @@ export default function About() {
       <div className="container">
         <div className="section-number">01 / About Me</div>
         <div className="split-layout">
-          <div>
+          <div data-reveal>
             <div className="section-head" style={{ marginBottom: '32px' }}>
               <h2>A backend-focused developer — where automation and clean architecture meet.</h2>
             </div>
@@ -20,26 +20,11 @@ export default function About() {
               </p>
             </div>
           </div>
-          
-          <div>
-            <div className="about-stats" style={{ marginTop: '0', paddingTop: '0', borderTop: 'none', gridTemplateColumns: '1fr' }}>
-              <div className="stat-block">
-                <div className="stat-label">Based In</div>
-                <div className="stat-value">Jhenaidah, Bangladesh</div>
-              </div>
-              <div className="stat-block">
-                <div className="stat-label">Known Online As</div>
-                <div className="stat-value">rofiqulislamrimon</div>
-              </div>
-              <div className="stat-block">
-                <div className="stat-label">Core Focus</div>
-                <div className="stat-value">WP Plugins + API Integrations</div>
-              </div>
-              <div className="stat-block">
-                <div className="stat-label">Current Project</div>
-                <div className="stat-value">Zaplane Automation</div>
-              </div>
-            </div>
+          <div className="about-stats" data-reveal style={{ marginTop: '0', paddingTop: '0', borderTop: 'none', gridTemplateColumns: '1fr' }}>
+            <div className="stat-block"><div className="stat-label">Based In</div><div className="stat-value">Jhenaidah, Bangladesh</div></div>
+            <div className="stat-block"><div className="stat-label">Known Online As</div><div className="stat-value">rofiqulislamrimon</div></div>
+            <div className="stat-block"><div className="stat-label">Core Focus</div><div className="stat-value">WP Plugins + API Integrations</div></div>
+            <div className="stat-block"><div className="stat-label">Current Project</div><div className="stat-value">Zaplane Automation</div></div>
           </div>
         </div>
       </div>

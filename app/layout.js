@@ -2,8 +2,9 @@ import Script from 'next/script';
 import './globals.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import MotionEffects from '../components/MotionEffects';
 
-const SITE_URL = 'https://rofiqul.dev';
+const SITE_URL = 'https://rofiqulislamrimon.com';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -62,7 +63,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="dark">
       <head>
-        {/* Fonts: requested at runtime so `next build` never needs network access. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -74,6 +74,7 @@ export default function RootLayout({ children }) {
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>
+        <MotionEffects />
         <Header />
         <main>{children}</main>
         <Footer />
