@@ -34,7 +34,7 @@ export default function Projects() {
   return (
     <section id="projects">
       <div className="container">
-        <div className="section-number">04 / Featured Work</div>
+        <div className="section-number">05 / Featured Work</div>
         <div className="section-head" data-reveal>
           <h2>Selected projects.</h2>
           <p>A mix of core automation engines, backend architectures, and API integrations.</p>

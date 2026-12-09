@@ -7,7 +7,7 @@ export default function Skills() {
   return (
     <section id="skills">
       <div className="container">
-        <div className="section-number">05 / Technical Skills</div>
+        <div className="section-number">06 / Technical Skills</div>
         <div className="section-head" data-reveal>
           <h2>The backend stack.</h2>
           <p>Languages, frameworks, and architectures I use to ship complete plugins.</p>

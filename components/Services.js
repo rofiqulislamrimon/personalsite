@@ -9,7 +9,7 @@ export default function Services() {
   return (
     <section id="services">
       <div className="container">
-        <div className="section-number">02 / What I Do</div>
+        <div className="section-number">03 / What I Do</div>
         <div className="section-head" data-reveal>
           <h2>Four disciplines, one end-to-end workflow.</h2>
           <p>From core plugin architecture to complex API handshakes — every service below is something I build, deploy, and maintain myself.</p>

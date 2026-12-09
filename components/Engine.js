@@ -2,7 +2,7 @@ export default function Engine() {
   return (
     <section id="engine">
       <div className="container">
-        <div className="section-number">03 / The Engine</div>
+        <div className="section-number">04 / The Engine</div>
         <div className="section-head" data-reveal>
           <h2>Backend architecture I built myself.</h2>
           <p>
