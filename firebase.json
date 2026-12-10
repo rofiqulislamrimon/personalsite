@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "mdrofiqulislam01516-eb7ea",
+    "site": "rofiqulislamrimon",
     "public": "out",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "cleanUrls": false,

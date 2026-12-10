@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mdrofiqulislam01516-eb7ea.web.app/sitemap.xml
+Sitemap: https://rofiqulislamrimon.web.app/sitemap.xml
