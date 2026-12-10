@@ -1,19 +1,23 @@
-# Dependencies
+﻿# Dependencies
 node_modules/
 
 # Next.js build output
 .next/
 out/
 
-# Generated Hostinger deploy bundle (rebuild it from out/ + php/)
+# Generated deployment bundles
 portfolio-hostinger-build/
 
-# Real credentials — never commit these
-php/config.local.php
+# Firebase local state and debug logs
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
 
-# Env files
+# Real credentials â€” never commit these
 .env
-.env.local
+.env.*
+!.env.example
 
 # OS / editor
 .DS_Store
