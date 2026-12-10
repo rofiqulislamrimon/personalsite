@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "site": "mdrofiqulislam01516-eb7ea",
+    "public": "out",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "cleanUrls": false,
+    "trailingSlash": true,
+    "headers": [
+      {"source": "**/*.@(js|css)", "headers": [{"key": "Cache-Control", "value": "public,max-age=31536000,immutable"}]},
+      {"source": "**/*.@(html|xml|txt)", "headers": [{"key": "Cache-Control", "value": "public,max-age=0,must-revalidate"}]}
+    ]
+  },
+  "firestore": {"rules": "firestore.rules"}
+}
