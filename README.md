@@ -77,7 +77,7 @@ See .env.example. Create a local .env.local; never commit it.
 
 ## SEO / domain
 
-The current primary canonical and sitemap URL is https://mdrofiqulislam01516-eb7ea.web.app. If a custom domain is connected and verified later, update the canonical URL, Open Graph URL, robots sitemap URL, and sitemap entries together.
+The current primary canonical and sitemap URL is https://rofiqulislamrimon.web.app. If a custom domain is connected and verified later, update the canonical URL, Open Graph URL, robots sitemap URL, and sitemap entries together.
 
 ## Project structure
 

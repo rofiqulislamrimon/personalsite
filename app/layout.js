@@ -4,7 +4,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import MotionEffects from '../components/MotionEffects';
 
-const SITE_URL = 'https://mdrofiqulislam01516-eb7ea.web.app';
+const SITE_URL = 'https://rofiqulislamrimon.web.app';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
