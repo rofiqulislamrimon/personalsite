@@ -3,12 +3,12 @@ import SocialIcon from './SocialIcon';
 
 const footerLinks = [
   { label: 'Home', href: '/#top' },
-  { label: 'About', href: '/#about' },
+  { label: 'About', href: '/about/' },
   { label: 'Education', href: '/#education' },
   { label: 'Services', href: '/#services' },
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Skills', href: '/#skills' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Skills', href: '/skills/' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 export default function Footer() {

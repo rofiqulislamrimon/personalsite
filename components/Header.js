@@ -47,12 +47,15 @@ export default function Header() {
 
   return (
     <header className="site-header">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <div className="container site-header-inner">
         <a href="/#top" className="logo">
           Rofiqul Islam<span className="logo-dot"> Rimon</span>
         </a>
 
-        <nav id="site-nav" className={`nav${menuOpen ? ' nav-open' : ''}`}>
+        <nav id="site-nav" aria-label="Primary" className={`nav${menuOpen ? ' nav-open' : ''}`}>
           {links.map((link) => (
             <a
               key={link.href}

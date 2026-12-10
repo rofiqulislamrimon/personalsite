@@ -6,7 +6,8 @@
   --border: #202b20;
   --text: #e2e8e2;
   --text-muted: #8a998a;
-  --text-faint: #4f5e4f;
+  /* Faint text still needs 4.5:1 against --bg and --surface. */
+  --text-faint: #7a8c7a;
   --accent: #8cc63f;            /* neon tech green */
   --accent-soft: rgba(140, 198, 63, 0.12);
   --accent-2: #a7e04f;          /* lighter neon green */
@@ -28,7 +29,7 @@
   --border: #c8d4c8;
   --text: #111a11;
   --text-muted: #4a5c4a;
-  --text-faint: #7a8c7a;
+  --text-faint: #5a6d5b;
   --accent: #2e7d32;            /* deep forest green */
   --accent-soft: rgba(46, 125, 50, 0.1);
   --accent-2: #558b2f;
@@ -188,6 +189,15 @@ section:last-of-type {
   box-shadow: 0 0 28px rgba(140, 198, 63, 0.45);
 }
 
+/* Light theme accent is a dark forest green, so the solid button needs
+   white text (5.1:1) instead of the dark text used on the neon dark theme. */
+[data-theme='light'] .btn-solid {
+  color: #ffffff;
+}
+[data-theme='light'] .btn-solid:hover {
+  background: #25692a;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -295,6 +305,28 @@ section:last-of-type {
 [data-theme='light'] .site-header {
   background: rgba(242, 247, 242, 0.88);
   box-shadow: 0 1px 25px rgba(46, 125, 50, 0.08);
+}
+
+/* Skip link: hidden until a keyboard user focuses it (WCAG 2.4.1). */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 0.9rem var(--font-body);
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .site-header-inner {
@@ -949,7 +981,7 @@ section[id] {
   transition: transform .3s ease;
 }
 .hero-stats > div:hover { transform: translateY(-5px); }
-.hero-stats h4 {
+.hero-stats h2 {
   font-family: var(--font-display);
   font-size: 1.7rem;
   color: var(--accent);
@@ -1047,7 +1079,8 @@ section[id] {
   align-items: center;
   gap: 8px;
   border: 0;
-  padding: 0;
+  /* Keeps the small mono label at a 25px tap target (WCAG 2.5.8 needs 24px). */
+  padding: 4px 0;
   background: transparent;
   color: var(--accent);
   font: .78rem var(--font-mono);
@@ -1337,6 +1370,9 @@ html.motion-ready [data-reveal].is-visible {
 .footer-nav-links a {
   color: var(--text-muted);
   font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
@@ -1403,6 +1439,9 @@ html.motion-ready [data-reveal].is-visible {
 
 .footer-back-top {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--text-muted);
   transition: color 0.2s ease;
 }

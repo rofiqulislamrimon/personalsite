@@ -7,7 +7,7 @@ export default function Engine() {
           <h2>Backend architecture I built myself.</h2>
           <p>
             This isn't just frontend glue code. It's robust infrastructure I architected for <strong>Zaplane</strong>.
-            An integration layer where each service plugs into a shared <code>IntegrationBase</code> contract, backed by an <code>OAuthHandler</code>
+            An integration layer where each service plugs into a shared <code>IntegrationBase</code> contract, backed by an <code>OAuthHandler</code>{' '}
             and a secure webhook controller.
           </p>
         </div>

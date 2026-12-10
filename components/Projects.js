@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 const projects = [
   {
@@ -194,8 +195,71 @@ const integrations = [
 
 export default function Projects({ isPage = false }) {
   const [selected, setSelected] = useState(null);
+  const modalRef = useRef(null);
+  const triggerRef = useRef(null);
   const Heading = isPage ? 'h1' : 'h2';
   const visibleProjects = isPage ? projects : projects.filter((project) => project.featured);
+
+  function openProject(project, trigger) {
+    triggerRef.current = trigger || document.activeElement;
+    setSelected(project);
+  }
+
+  /* Modal accessibility: move focus in, trap Tab, close on Escape, lock the
+     page scroll and mark the background inert until the dialog closes. */
+  useEffect(() => {
+    if (!selected) return undefined;
+
+    const background = ['header', 'main', 'footer']
+      .map((selector) => document.querySelector(selector))
+      .filter(Boolean);
+    background.forEach((element) => element.setAttribute('inert', ''));
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.setTimeout(() => {
+      modalRef.current?.querySelector('.case-modal-close')?.focus();
+    }, 0);
+
+    function onKeyDown(event) {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        setSelected(null);
+        return;
+      }
+      if (event.key !== 'Tab' || !modalRef.current) return;
+
+      const focusables = modalRef.current.querySelectorAll(
+        'a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      const inside = modalRef.current.contains(active);
+
+      if (event.shiftKey && (!inside || active === first)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (!inside || active === last)) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown, true);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener('keydown', onKeyDown, true);
+      background.forEach((element) => element.removeAttribute('inert'));
+      document.body.style.overflow = previousOverflow;
+      if (triggerRef.current && typeof triggerRef.current.focus === 'function') {
+        triggerRef.current.focus();
+      }
+    };
+  }, [selected]);
 
   const renderProject = (project) => (
     <article key={project.title} className="project-card card project-motion-card" data-reveal data-tilt>
@@ -209,7 +273,7 @@ export default function Projects({ isPage = false }) {
         {project.tags.map((tag) => <span key={tag} className="integration-chip">{tag}</span>)}
       </div>
       <div className="project-card-actions">
-        <button type="button" className="text-action" onClick={() => setSelected(project)}>Explore details <span aria-hidden="true">↗</span></button>
+        <button type="button" className="text-action" onClick={(event) => openProject(project, event.currentTarget)}>Explore details <span aria-hidden="true">↗</span></button>
         {project.link ? (
           <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-action">{project.linkLabel} <span aria-hidden="true">↗</span></a>
         ) : (
@@ -260,24 +324,36 @@ export default function Projects({ isPage = false }) {
         </div>
       </div>
 
-      {selected && (
-        <div className="case-modal-backdrop" role="presentation" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setSelected(null);
-        }}>
-          <section className="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
-            <button type="button" className="case-modal-close" onClick={() => setSelected(null)} aria-label="Close project details">×</button>
-            <span className="eyebrow">{selected.group} / {selected.type}</span>
-            <h2 id="case-modal-title">{selected.title}</h2>
-            <p>{selected.detail}</p>
-            <div className="integration-list">{selected.tags.map((tag) => <span className="integration-chip" key={tag}>{tag}</span>)}</div>
-            {selected.link ? (
-              <a className="btn btn-solid" href={selected.link} target="_blank" rel="noopener noreferrer">{selected.linkLabel} ↗</a>
-            ) : (
-              <p className="project-private-note">{selected.private ? 'Source code is in a private repository.' : 'Repository access and visibility depend on the hosting account.'}</p>
-            )}
-          </section>
-        </div>
-      )}
+      {selected &&
+        createPortal(
+          <div
+            className="case-modal-backdrop"
+            role="presentation"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setSelected(null);
+            }}
+          >
+            <section
+              className="case-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="case-modal-title"
+              ref={modalRef}
+            >
+              <button type="button" className="case-modal-close" onClick={() => setSelected(null)} aria-label="Close project details">×</button>
+              <span className="eyebrow">{selected.group} / {selected.type}</span>
+              <h2 id="case-modal-title">{selected.title}</h2>
+              <p>{selected.detail}</p>
+              <div className="integration-list">{selected.tags.map((tag) => <span className="integration-chip" key={tag}>{tag}</span>)}</div>
+              {selected.link ? (
+                <a className="btn btn-solid" href={selected.link} target="_blank" rel="noopener noreferrer">{selected.linkLabel} ↗</a>
+              ) : (
+                <p className="project-private-note">{selected.private ? 'Source code is in a private repository.' : 'Repository access and visibility depend on the hosting account.'}</p>
+              )}
+            </section>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
