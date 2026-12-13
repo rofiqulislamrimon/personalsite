@@ -1619,3 +1619,34 @@ html.motion-ready [data-reveal].is-visible {
     font-size: 0.66rem;
   }
 }
+
+
+/* High-resolution About portrait: preserve the original photo background. */
+.about-portrait {
+  max-width: 430px;
+}
+
+.about-portrait-frame {
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+}
+
+.about-portrait-frame::before {
+  display: none;
+}
+
+.about-portrait-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 15px;
+  filter: none;
+  image-rendering: auto;
+}

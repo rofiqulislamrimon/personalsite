@@ -28,10 +28,10 @@ export default function About({ isPage = false }) {
             <div className="about-portrait">
               <div className="about-portrait-frame">
                 <Image
-                  src="/images/rofiqul-islam-rimon.jpg"
+                  src="/images/rofiqulislamrimon-about-original.webp"
                   alt="Portrait of Rofiqul Islam Rimon"
-                  width={520}
-                  height={690}
+                  width={780}
+                  height={1035}
                   priority={isPage}
                   sizes="(max-width: 720px) 85vw, (max-width: 1100px) 42vw, 420px"
                   className="about-portrait-image"
@@ -58,4 +58,6 @@ export default function About({ isPage = false }) {
     </section>
   );
 }
+
+
 
