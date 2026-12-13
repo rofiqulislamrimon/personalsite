@@ -60,7 +60,11 @@ export default function Contact({ isPage = false }) {
 
       const mailResult = await mailResponse.json();
 
-      if (!mailResponse.ok || mailResult.success !== true) {
+      // FormSubmit's AJAX endpoint returns success as the string "true".
+      // Accept both string and boolean responses while rejecting "false".
+      const isSuccessful = String(mailResult.success).toLowerCase() === 'true';
+
+      if (!mailResponse.ok || !isSuccessful) {
         throw new Error(mailResult.message || 'Email notification could not be sent.');
       }
 
