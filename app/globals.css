@@ -1185,25 +1185,7 @@ section[id] {
 }
 @media (prefers-reduced-motion: reduce) {
   .ambient-glow, .availability-dot, .hero-scroll-cue span, .node-graph-hub, .node-graph-node circle { animation: none !important; }
-  .motion-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
-
-/* Scroll reveal accessibility: reduced-motion users still get a subtle
-   scroll-triggered opacity change without spatial movement. */
-@media (prefers-reduced-motion: reduce) {
-  .motion-ready [data-reveal] {
-    opacity: 0;
-    transform: none;
-    transition: opacity .2s ease;
-    transition-delay: 0ms;
-  }
-
-  .motion-ready [data-reveal].is-visible {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 
 /* Repeating scroll reveals: content animates on entry and resets on exit. */
 html.motion-ready [data-reveal] {
@@ -1214,6 +1196,11 @@ html.motion-ready [data-reveal].is-visible {
   will-change: auto;
 }
 
+/* Reduced-motion safety net. MotionEffects.js only adds .motion-ready when
+   the visitor allows motion, and it marks every reveal target visible, so
+   this block normally has nothing to do - it only takes effect if the
+   preference is flipped while the page is already open, where it overrides
+   the reveal rules above and keeps all content shown without movement. */
 @media (prefers-reduced-motion: reduce) {
   html.motion-ready [data-reveal],
   html.motion-ready [data-reveal].is-visible {
@@ -1540,5 +1527,110 @@ html.motion-ready [data-reveal].is-visible {
     align-items: flex-start;
     flex-direction: column;
     gap: 6px;
+  }
+}
+
+
+/* About portrait */
+.about-layout {
+  align-items: start;
+  gap: clamp(40px, 6vw, 76px);
+}
+
+.about-profile-column {
+  min-width: 0;
+}
+
+.about-portrait {
+  max-width: 430px;
+  margin: 0 auto 34px;
+}
+
+.about-portrait-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, var(--accent-soft), transparent 58%),
+    var(--surface);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
+
+.about-portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+.about-portrait-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+  border-radius: 11px;
+  filter: saturate(0.96);
+}
+
+.about-portrait-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 4px 0;
+  color: var(--text-muted);
+  font: 0.72rem var(--font-mono), monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.about-portrait-caption .availability-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+}
+
+.about-caption-divider {
+  color: var(--accent);
+}
+
+.about-stats-profile {
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 28px;
+  margin-top: 0;
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  .about-layout {
+    gap: 42px;
+  }
+
+  .about-portrait {
+    max-width: min(100%, 390px);
+    margin-bottom: 28px;
+  }
+
+  .about-stats-profile {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .about-stats-profile {
+    grid-template-columns: 1fr;
+  }
+
+  .about-portrait-caption {
+    flex-wrap: wrap;
+    font-size: 0.66rem;
   }
 }

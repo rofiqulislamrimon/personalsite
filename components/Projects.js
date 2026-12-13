@@ -177,11 +177,11 @@ const projects = [
   {
     title: 'MarkText',
     group: 'Open Source',
-    desc: 'An open-source Markdown editor project that I have worked with or contributed to.',
+    desc: 'An open-source Markdown editor from the marktext community, listed as software I use and reference.',
     tags: ['Open Source', 'Markdown', 'Desktop Software'],
     link: 'https://github.com/marktext/marktext',
     linkLabel: 'View project',
-    detail: 'MarkText is an open-source Markdown editor. It is listed separately from my own products and Kodezen team projects to distinguish open-source work.',
+    detail: 'MarkText is an open-source Markdown editor maintained by the marktext community. It is listed here as software I use and reference, separately from my own products and Kodezen team projects.',
     type: 'Open-source project',
   },
 ];
