@@ -45,8 +45,9 @@ export default function AdminDashboard() {
     try {
       await signInWithEmailAndPassword(auth, email.trim(), password);
       setPassword('');
-    } catch (loginError) {
-      setError(loginError.message || 'Sign-in failed.');
+    } catch {
+      // One message for every failure, so the form reveals nothing about accounts.
+      setError('Sign-in failed. Check the email and password, or try again later.');
     }
   }
 
