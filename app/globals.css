@@ -11,6 +11,8 @@
   --accent: #8cc63f;            /* neon tech green */
   --accent-soft: rgba(140, 198, 63, 0.12);
   --accent-2: #a7e04f;          /* lighter neon green */
+  /* Connector lines of the hero node graph (dark keeps the neon tint). */
+  --node-edge: rgba(140, 198, 63, 0.35);
   --radius: 10px;
   --max-width: 1120px;
 
@@ -33,6 +35,9 @@
   --accent: #2e7d32;            /* deep forest green */
   --accent-soft: rgba(46, 125, 50, 0.1);
   --accent-2: #558b2f;
+  /* The neon tint from the dark theme is all but invisible on #f2f7f2, so
+     light mode uses the forest green at full strength instead. */
+  --node-edge: rgba(46, 125, 50, 0.75);
 }
 
 html,
@@ -218,7 +223,7 @@ section:last-of-type {
 
 .node-graph-edge {
   fill: none;
-  stroke: var(--border);
+  stroke: var(--node-edge);
   stroke-width: 0.8;
   opacity: 0;
   animation: fade-in 0.6s ease forwards;
@@ -233,7 +238,6 @@ section:last-of-type {
 @keyframes fade-in {
   to {
     opacity: 1;
-    stroke: rgba(140, 198, 63, 0.35);
   }
 }
 
@@ -282,7 +286,7 @@ section:last-of-type {
   .node-graph-edge {
     animation: none;
     opacity: 1;
-    stroke: rgba(140, 198, 63, 0.3);
+    stroke: var(--node-edge);
   }
   .node-graph-node {
     animation: none;
@@ -985,7 +989,7 @@ section[id] {
   50% { transform: scaleX(.45); opacity: .45; }
 }
 .node-graph-edge {
-  stroke: var(--accent);
+  stroke: var(--node-edge);
   stroke-dasharray: 4 12;
   animation: flow 5s linear infinite, fade-in .8s ease forwards;
 }
