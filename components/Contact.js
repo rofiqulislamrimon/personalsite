@@ -5,6 +5,37 @@ import { useState } from 'react';
 const CONTACT_EMAIL = 'mdrofiqulislam01516@gmail.com';
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
+function getFormSubmitError(result, statusCode) {
+  if (result && typeof result === 'object') {
+    if (typeof result.message === 'string' && result.message.trim()) {
+      return result.message.trim();
+    }
+
+    if (typeof result.error === 'string' && result.error.trim()) {
+      return result.error.trim();
+    }
+
+    if (Array.isArray(result.errors) && result.errors.length) {
+      return result.errors
+        .map((item) => {
+          if (typeof item === 'string') {
+            return item;
+          }
+
+          return item && typeof item.message === 'string' ? item.message : '';
+        })
+        .filter(Boolean)
+        .join(' ');
+    }
+  }
+
+  if (statusCode) {
+    return `FormSubmit could not send the message (HTTP ${statusCode}). Please try again or email directly.`;
+  }
+
+  return 'FormSubmit returned an unexpected response. Please try again or email directly.';
+}
+
 export default function Contact({ isPage = false }) {
   const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
@@ -37,8 +68,6 @@ export default function Contact({ isPage = false }) {
     setErrorMsg('');
 
     try {
-      // Send the form directly to the owner's Gmail through FormSubmit.
-      // No Firestore write or Firebase backend is used.
       const mailResponse = await fetch(FORMSUBMIT_ENDPOINT, {
         method: 'POST',
         headers: {
@@ -56,21 +85,34 @@ export default function Contact({ isPage = false }) {
         }),
       });
 
-      const mailResult = await mailResponse.json();
+      const responseText = await mailResponse.text();
+      let mailResult = null;
 
-      // FormSubmit's AJAX endpoint returns success as the string "true".
-      // Accept both string and boolean responses while rejecting "false".
-      const isSuccessful = String(mailResult.success).toLowerCase() === 'true';
+      try {
+        mailResult = responseText ? JSON.parse(responseText) : null;
+      } catch (parseError) {
+        // Keep the HTTP status as the useful diagnostic when the response is not JSON.
+      }
 
-      if (!mailResponse.ok || !isSuccessful) {
-        throw new Error(mailResult.message || 'Email notification could not be sent.');
+      const isSuccessful = mailResponse.ok
+        && mailResult
+        && String(mailResult.success).toLowerCase() === 'true';
+
+      if (!isSuccessful) {
+        throw new Error(getFormSubmitError(mailResult, mailResponse.status));
       }
 
       setStatus('sent');
       form.reset();
     } catch (submitError) {
       console.error('Contact form email failed:', submitError);
-      setErrorMsg('Could not send your message. Please try again or email directly.');
+
+      const isNetworkError = submitError instanceof TypeError;
+      setErrorMsg(
+        isNetworkError
+          ? 'Network error: could not connect to the email service. Check your connection and try again, or email directly.'
+          : (submitError.message || 'An unexpected error occurred. Please try again or email directly.')
+      );
       setStatus('error');
     }
   }
@@ -105,10 +147,11 @@ export default function Contact({ isPage = false }) {
             </p>
           )}
           {status === 'error' && (
-            <p className="form-status form-status-error" style={{ textAlign: 'center', marginTop: '16px' }}>{errorMsg}</p>
+            <p className="form-status form-status-error" role="alert" aria-live="polite" style={{ textAlign: 'center', marginTop: '16px' }}>
+              {errorMsg}
+            </p>
           )}
         </form>
-
       </div>
     </section>
   );
