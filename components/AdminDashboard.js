@@ -12,6 +12,7 @@ export default function AdminDashboard() {
   const [messages, setMessages] = useState([]);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -45,6 +46,7 @@ export default function AdminDashboard() {
     try {
       await signInWithEmailAndPassword(auth, email.trim(), password);
       setPassword('');
+      setShowPassword(false);
     } catch {
       // One message for every failure, so the form reveals nothing about accounts.
       setError('Sign-in failed. Check the email and password, or try again later.');
@@ -68,7 +70,19 @@ export default function AdminDashboard() {
         <div className="section-head"><h1>Admin Sign In</h1><p>Sign in with the Firebase Authentication admin account.</p></div>
         <form className="contact-form card" onSubmit={handleLogin} style={{ maxWidth: '460px' }}>
           <label>Email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required autoComplete="username" /></label>
-          <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required autoComplete="current-password" /></label>
+          <div className="password-field">
+            <label htmlFor="admin-password">Password</label>
+            <div className="password-input">
+              <input id="admin-password" type={showPassword ? 'text' : 'password'} value={password} onChange={(event) => setPassword(event.target.value)} required autoComplete="current-password" autoCapitalize="none" spellCheck="false" />
+              <button type="button" className="password-toggle" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                  {showPassword && <path d="M4 4l16 16" />}
+                </svg>
+              </button>
+            </div>
+          </div>
           <button className="btn btn-solid" type="submit">Sign In</button>
           {error && <p className="form-status form-status-error" role="alert">{error}</p>}
         </form>

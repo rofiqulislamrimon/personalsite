@@ -681,6 +681,36 @@ section:last-of-type {
   border-color: var(--accent);
 }
 
+.password-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-input input {
+  width: 100%;
+  padding-right: 46px;
+}
+
+.contact-form .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  margin: 0;
+  display: flex;
+  padding: 6px;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
 .contact-form button {
   align-self: flex-start;
   margin-top: 4px;
