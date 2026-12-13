@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import ThemeToggle from './ThemeToggle';
 
 const links = [
@@ -16,6 +17,7 @@ const links = [
 export default function Header() {
   const [active, setActive] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -39,7 +41,7 @@ export default function Header() {
     if (!observed) setActive('');
 
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   function handleNavClick() {
     setMenuOpen(false);
