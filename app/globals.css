@@ -6,10 +6,13 @@
   --border: #202b20;
   --text: #e2e8e2;
   --text-muted: #8a998a;
-  --text-faint: #4f5e4f;
+  /* Faint text still needs 4.5:1 against --bg and --surface. */
+  --text-faint: #7a8c7a;
   --accent: #8cc63f;            /* neon tech green */
   --accent-soft: rgba(140, 198, 63, 0.12);
   --accent-2: #a7e04f;          /* lighter neon green */
+  /* Connector lines of the hero node graph (dark keeps the neon tint). */
+  --node-edge: rgba(140, 198, 63, 0.35);
   --radius: 10px;
   --max-width: 1120px;
 
@@ -28,10 +31,13 @@
   --border: #c8d4c8;
   --text: #111a11;
   --text-muted: #4a5c4a;
-  --text-faint: #7a8c7a;
+  --text-faint: #5a6d5b;
   --accent: #2e7d32;            /* deep forest green */
   --accent-soft: rgba(46, 125, 50, 0.1);
   --accent-2: #558b2f;
+  /* The neon tint from the dark theme is all but invisible on #f2f7f2, so
+     light mode uses the forest green at full strength instead. */
+  --node-edge: rgba(46, 125, 50, 0.75);
 }
 
 html,
@@ -154,9 +160,9 @@ section:last-of-type {
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono), monospace;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   letter-spacing: 0.02em;
-  padding: 13px 22px;
+  padding: 12px 18px;
   border-radius: 6px;
   border: 1px solid var(--border);
   transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
@@ -188,6 +194,15 @@ section:last-of-type {
   box-shadow: 0 0 28px rgba(140, 198, 63, 0.45);
 }
 
+/* Light theme accent is a dark forest green, so the solid button needs
+   white text (5.1:1) instead of the dark text used on the neon dark theme. */
+[data-theme='light'] .btn-solid {
+  color: #ffffff;
+}
+[data-theme='light'] .btn-solid:hover {
+  background: #25692a;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -208,7 +223,7 @@ section:last-of-type {
 
 .node-graph-edge {
   fill: none;
-  stroke: var(--border);
+  stroke: var(--node-edge);
   stroke-width: 0.8;
   opacity: 0;
   animation: fade-in 0.6s ease forwards;
@@ -223,7 +238,6 @@ section:last-of-type {
 @keyframes fade-in {
   to {
     opacity: 1;
-    stroke: rgba(140, 198, 63, 0.35);
   }
 }
 
@@ -272,7 +286,7 @@ section:last-of-type {
   .node-graph-edge {
     animation: none;
     opacity: 1;
-    stroke: rgba(140, 198, 63, 0.3);
+    stroke: var(--node-edge);
   }
   .node-graph-node {
     animation: none;
@@ -295,6 +309,28 @@ section:last-of-type {
 [data-theme='light'] .site-header {
   background: rgba(242, 247, 242, 0.88);
   box-shadow: 0 1px 25px rgba(46, 125, 50, 0.08);
+}
+
+/* Skip link: hidden until a keyboard user focuses it (WCAG 2.4.1). */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 0.9rem var(--font-body);
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .site-header-inner {
@@ -483,6 +519,16 @@ section:last-of-type {
   gap: 24px;
 }
 
+/* Four cards in a three-column grid leave the last one alone in the second
+   row; centre it under the middle column instead of pinning it left.
+   (At <=1024px the grid drops to two columns, so the orphan case never
+   happens there - the override must stay desktop-only.) */
+@media (min-width: 1025px) {
+  .services-grid .service-card:last-child:nth-child(3n+1) {
+    grid-column: 2;
+  }
+}
+
 .service-card {
   padding: 40px 32px;
   display: flex;
@@ -582,14 +628,6 @@ section:last-of-type {
   text-align: center;
 }
 
-.contact-socials {
-  margin-top: 48px;
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
 .contact-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -608,27 +646,6 @@ section:last-of-type {
 
 .contact-email:hover {
   border-bottom-color: var(--accent);
-}
-
-.social-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 26px;
-}
-
-.social-link {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 7px 15px;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.social-link:hover {
-  border-color: var(--accent);
-  color: var(--text);
 }
 
 .contact-form {
@@ -711,7 +728,7 @@ section[id] {
 
 .nav-cta {
   padding: 8px 16px;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
 }
 
 /* ── Responsive ── */
@@ -949,7 +966,7 @@ section[id] {
   transition: transform .3s ease;
 }
 .hero-stats > div:hover { transform: translateY(-5px); }
-.hero-stats h4 {
+.hero-stats h2 {
   font-family: var(--font-display);
   font-size: 1.7rem;
   color: var(--accent);
@@ -982,7 +999,7 @@ section[id] {
   50% { transform: scaleX(.45); opacity: .45; }
 }
 .node-graph-edge {
-  stroke: var(--accent);
+  stroke: var(--node-edge);
   stroke-dasharray: 4 12;
   animation: flow 5s linear infinite, fade-in .8s ease forwards;
 }
@@ -1047,7 +1064,8 @@ section[id] {
   align-items: center;
   gap: 8px;
   border: 0;
-  padding: 0;
+  /* Keeps the small mono label at a 25px tap target (WCAG 2.5.8 needs 24px). */
+  padding: 4px 0;
   background: transparent;
   color: var(--accent);
   font: .78rem var(--font-mono);
@@ -1324,6 +1342,9 @@ html.motion-ready [data-reveal].is-visible {
 .footer-nav-links a {
   color: var(--text-muted);
   font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
@@ -1390,6 +1411,9 @@ html.motion-ready [data-reveal].is-visible {
 
 .footer-back-top {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--text-muted);
   transition: color 0.2s ease;
 }
@@ -1594,4 +1618,70 @@ html.motion-ready [data-reveal].is-visible {
     flex-wrap: wrap;
     font-size: 0.66rem;
   }
+}
+
+
+/* High-resolution About portrait: preserve the original photo background. */
+.about-portrait {
+  max-width: 430px;
+}
+
+.about-portrait-frame {
+  aspect-ratio: 1040 / 1430;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+}
+
+.about-portrait-frame::before {
+  display: none;
+}
+
+.about-portrait-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 15px;
+  filter: none;
+  image-rendering: auto;
+}
+
+/* Contact social profile links retained from the existing portfolio. */
+.contact-socials {
+  margin-top: 48px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 15px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.social-link:hover {
+  border-color: var(--accent);
+  color: var(--text);
 }

@@ -13,7 +13,7 @@ export default function NotFound() {
           404
         </div>
         <div className="section-head" style={{ maxWidth: '640px', margin: '0 auto 40px' }}>
-          <h2 style={{ maxWidth: 'none' }}>This page doesn&apos;t exist.</h2>
+          <h1 style={{ maxWidth: 'none' }}>This page doesn&apos;t exist.</h1>
           <p style={{ marginLeft: 'auto', marginRight: 'auto' }}>
             The link may be old, or the page moved. Head back home and pick a section from the menu.
           </p>

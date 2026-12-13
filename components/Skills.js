@@ -1,5 +1,8 @@
 export default function Skills({ isPage = false }) {
   const Heading = isPage ? 'h1' : 'h2';
+  // On the standalone /skills/ page the section title is the h1, so the
+  // group titles must be h2 instead of h3 to keep the outline sequential.
+  const GroupHeading = isPage ? 'h2' : 'h3';
   const groups = [
     {
       label: 'Languages & Core',
@@ -52,7 +55,7 @@ export default function Skills({ isPage = false }) {
         <div className="split-layout">
           {groups.map((group) => (
             <div key={group.label} data-reveal>
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '24px', color: 'var(--text)', borderBottom: '1px solid var(--border)', paddingBottom: '16px' }}>{group.label}</h3>
+              <GroupHeading style={{ fontSize: '1.2rem', marginBottom: '24px', color: 'var(--text)', borderBottom: '1px solid var(--border)', paddingBottom: '16px' }}>{group.label}</GroupHeading>
               <ul style={{ listStyle: 'none' }}>
                 {group.items.map((item) => (
                   <li key={item.name} className="skill-row">

@@ -32,9 +32,9 @@ export default function Hero() {
       </div>
 
       <div className="container hero-stats" data-reveal>
-        <div><h4>WordPress</h4><p>Plugin Development</p></div>
-        <div><h4>PHP + React</h4><p>Full-stack Delivery</p></div>
-        <div><h4>Zaplane</h4><p>Flagship Project</p></div>
+        <div><h2>WordPress</h2><p>Plugin Development</p></div>
+        <div><h2>PHP + React</h2><p>Full-stack Delivery</p></div>
+        <div><h2>Zaplane</h2><p>Flagship Project</p></div>
       </div>
       <div className="hero-scroll-cue" aria-hidden="true"><span /> Scroll to explore</div>
     </section>

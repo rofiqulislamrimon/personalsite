@@ -1,4 +1,4 @@
-﻿import Image from 'next/image';
+import Image from 'next/image';
 
 export default function About({ isPage = false }) {
   const Heading = isPage ? 'h1' : 'h2';
@@ -9,11 +9,11 @@ export default function About({ isPage = false }) {
         <div className="split-layout about-layout">
           <div className="about-copy" data-reveal>
             <div className="section-head" style={{ marginBottom: '32px' }}>
-              <Heading>A backend-focused developer â€” building useful products and reliable integrations.</Heading>
+              <Heading>A backend-focused developer — building useful products and reliable integrations.</Heading>
             </div>
             <div className="about-body" style={{ fontSize: '1.05rem', lineHeight: 1.7, color: 'var(--text-muted)' }}>
               <p style={{ marginBottom: '16px' }}>
-                I'm Rofiqul Islam Rimon â€” a WordPress Plugin Developer and PHP Backend Engineer based in Jhenaidah, Bangladesh, working with Kodezen.
+                I'm Rofiqul Islam Rimon — a WordPress Plugin Developer and PHP Backend Engineer based in Jhenaidah, Bangladesh, working with Kodezen.
               </p>
               <p style={{ marginBottom: '16px' }}>
                 My work includes Kodezen products such as Zaplane, StoreEngine, GameEngine, Easy Content Manager, ZenReset, and related extensions and developer tools. I contribute to WordPress plugin development, backend features, integrations, and product tooling across this ecosystem.
@@ -28,10 +28,10 @@ export default function About({ isPage = false }) {
             <div className="about-portrait">
               <div className="about-portrait-frame">
                 <Image
-                  src="/images/rofiqul-islam-rimon.jpg"
+                  src="/images/rofiqulislamrimon-about-original.png"
                   alt="Portrait of Rofiqul Islam Rimon"
-                  width={520}
-                  height={690}
+                  width={1040}
+                  height={1430}
                   priority={isPage}
                   sizes="(max-width: 720px) 85vw, (max-width: 1100px) 42vw, 420px"
                   className="about-portrait-image"
@@ -58,4 +58,3 @@ export default function About({ isPage = false }) {
     </section>
   );
 }
-
