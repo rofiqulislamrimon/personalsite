@@ -4,3 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      react:
+        patterns: ["react", "react-dom"]
+    ignore:
+      # Major upgrades are done by hand so they can be tested together.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
