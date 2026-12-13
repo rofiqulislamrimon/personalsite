@@ -1,8 +1,12 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function MotionEffects() {
+  // Re-scan the DOM after client-side navigation, when new targets appear.
+  const pathname = usePathname();
+
   useEffect(() => {
     const root = document.documentElement;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -117,7 +121,7 @@ export default function MotionEffects() {
 
       root.classList.remove('motion-ready');
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <>
