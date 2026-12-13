@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import socials from './socials';
+import SocialIcon from './SocialIcon';
 
 const CONTACT_EMAIL = 'mdrofiqulislam01516@gmail.com';
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
@@ -108,6 +110,14 @@ export default function Contact({ isPage = false }) {
             <p className="form-status form-status-error" style={{ textAlign: 'center', marginTop: '16px' }}>{errorMsg}</p>
           )}
         </form>
+
+        <div className="contact-socials" data-reveal aria-label="Social profiles">
+          {socials.map((social) => (
+            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="social-link social-icon-link" aria-label={social.label} title={social.label}>
+              <SocialIcon name={social.icon} size={21} />
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

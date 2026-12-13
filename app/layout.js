@@ -61,7 +61,7 @@ const themeInitScript = `
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -76,7 +76,7 @@ export default function RootLayout({ children }) {
         </Script>
         <MotionEffects />
         <Header />
-        <main>{children}</main>
+        <main id="main-content" tabIndex="-1">{children}</main>
         <Footer />
       </body>
     </html>
