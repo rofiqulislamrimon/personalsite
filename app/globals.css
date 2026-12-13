@@ -519,6 +519,16 @@ section:last-of-type {
   gap: 24px;
 }
 
+/* Four cards in a three-column grid leave the last one alone in the second
+   row; centre it under the middle column instead of pinning it left.
+   (At <=1024px the grid drops to two columns, so the orphan case never
+   happens there - the override must stay desktop-only.) */
+@media (min-width: 1025px) {
+  .services-grid .service-card:last-child:nth-child(3n+1) {
+    grid-column: 2;
+  }
+}
+
 .service-card {
   padding: 40px 32px;
   display: flex;
